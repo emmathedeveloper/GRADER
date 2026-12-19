@@ -1,0 +1,94 @@
+import { AppWindowConfigMap, SupportedAppWindows } from "@shared/types"
+import { BrowserWindow, app } from "electron"
+import { VITE_DEV_SERVER_URL, RENDERER_DIST } from "../../main"
+import path from "node:path"
+import { fileURLToPath } from "node:url"
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url))
+
+const icon = () => path.join(process.env.VITE_PUBLIC, "icon.png");
+
+const preload = path.join(__dirname, "preload.mjs");
+
+export default class WindowManager {
+
+    windowConfigs: AppWindowConfigMap
+
+    constructor(windowConfigs: AppWindowConfigMap) {
+        this.windowConfigs = windowConfigs
+    }
+
+    createWindow(name: SupportedAppWindows) {
+
+        const win = this.makeWindow(this.windowConfigs[name].options)
+
+        this.loadView(win, name)
+
+        this.windowConfigs[name].afterCreate?.(win, this.windowConfigs)
+
+        this.windowConfigs[name].window = win
+
+        win.on("closed", () => {
+            this.windowConfigs[name].window = win
+        });
+    }
+
+
+    loadView(
+        win: BrowserWindow,
+        view: SupportedAppWindows,
+        query: Record<string, string> = {},
+    ) {
+        const search = new URLSearchParams({ view, ...query }).toString();
+
+        if (VITE_DEV_SERVER_URL) {
+            win.loadURL(`${VITE_DEV_SERVER_URL}?${search}`);
+        } else {
+            win.loadFile(path.join(RENDERER_DIST, "index.html"), {
+                query: { view, ...query },
+            });
+        }
+    }
+
+    makeWindow(
+        options: Electron.BrowserWindowConstructorOptions,
+    ): BrowserWindow {
+
+        const isDevPlan = !app.isPackaged
+        // const isDevPlan = true
+
+        const win = new BrowserWindow({
+            autoHideMenuBar: true,
+            icon: icon(),
+            ...options,
+            webPreferences: {
+                preload,
+                devTools: isDevPlan,
+                ...options.webPreferences,
+                ...(isDevPlan ? {} : { devTools: false }),
+            },
+        });
+
+        win.webContents.on('before-input-event', (event, input) => {
+            if (input.control && input.shift && input.key.toLowerCase() === 'i' && isDevPlan) {
+                win.webContents.toggleDevTools();
+                event.preventDefault();
+            }
+
+            if (input.control && input.shift && input.key.toLowerCase() === 'r' && isDevPlan) {
+                win.webContents.reload();
+                event.preventDefault();
+            }
+        });
+
+        return win
+    }
+
+    maximizeAndShow(win: BrowserWindow) {
+        win.once("ready-to-show", () => {
+            win.maximize();
+            win.show();
+        });
+    }
+
+}

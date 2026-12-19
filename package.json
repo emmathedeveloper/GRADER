@@ -5,26 +5,39 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "tsc && vite build && electron-builder",
+    "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
     "preview": "vite preview",
-    "tauri": "tauri"
+    "release": "electron-builder --publish always",
+    "release:dev": "cross-env HEYBIBLE_DEV=true electron-builder --config electron-builder-dev.json --publish always",
+    "rebuild": "electron-rebuild -f -w keytar",
+    "build-icons": "electron-icon-builder --input=./public/icon.png --output=./build",
+    "typecheck": "tsc"
   },
   "dependencies": {
-    "@tauri-apps/api": "^1.4.0",
-    "framer-motion": "^10.12.18",
-    "jotai": "^2.2.1",
+    "@tanstack/react-router": "^1.171.0",
+    "electron-log": "^5.4.4",
+    "electron-updater": "^6.8.11",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
-    "react-icons": "^4.10.1"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@tauri-apps/cli": "^1.4.0",
-    "@types/react": "^18.0.15",
-    "@types/react-dom": "^18.0.6",
-    "@vitejs/plugin-react": "^3.0.0",
-    "autoprefixer": "^10.4.14",
-    "postcss": "^8.4.24",
-    "tailwindcss": "^3.3.2",
-    "vite": "^4.2.1"
-  }
+    "@tanstack/router-plugin": "^1.170.1",
+    "@types/react": "^18.2.64",
+    "@types/react-dom": "^18.2.21",
+    "@typescript-eslint/eslint-plugin": "^7.1.1",
+    "@typescript-eslint/parser": "^7.1.1",
+    "@vitejs/plugin-react": "^4.2.1",
+    "electron": "^30.0.1",
+    "electron-builder": "^24.13.3",
+    "eslint": "^8.57.0",
+    "eslint-plugin-react-hooks": "^4.6.0",
+    "eslint-plugin-react-refresh": "^0.4.5",
+    "typescript": "^5.2.2",
+    "vite": "^5.1.6",
+    "vite-plugin-electron": "^0.28.6",
+    "vite-plugin-electron-renderer": "^0.14.5"
+  },
+  "main": "dist-electron/main.js"
 }
