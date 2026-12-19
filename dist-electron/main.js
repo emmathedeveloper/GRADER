@@ -2,7 +2,6 @@ var __defProp = Object.defineProperty;
 var __defNormalProp = (obj, key, value) => key in obj ? __defProp(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
 var __publicField = (obj, key, value) => __defNormalProp(obj, typeof key !== "symbol" ? key + "" : key, value);
 import require$$1$4, { app, BrowserWindow, ipcMain, Menu } from "electron";
-import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 import path$n from "node:path";
 import require$$1 from "path";
@@ -17753,7 +17752,6 @@ class GraderUpdater {
   }
 }
 const appUpdater = new GraderUpdater();
-createRequire(import.meta.url);
 const __dirname$1 = path$n.dirname(fileURLToPath(import.meta.url));
 process.env.APP_ROOT = path$n.join(__dirname$1, "..");
 const VITE_DEV_SERVER_URL = process.env["VITE_DEV_SERVER_URL"];

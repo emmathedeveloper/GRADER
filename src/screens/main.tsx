@@ -1,6 +1,8 @@
 const MainScreen = () => {
     return (
-        <div>Main</div>
+        <div className="size-full">
+            <h1>Main</h1>
+        </div>
     );
 }
 

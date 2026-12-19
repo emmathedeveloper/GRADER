@@ -1,0 +1,1 @@
+export const sessionsList = Array.from({ length: 10 }).map((_, index) => (2024 + index).toString() + "/" + (2025 + index).toString());
