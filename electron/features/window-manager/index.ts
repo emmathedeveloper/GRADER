@@ -43,7 +43,9 @@ export const appWindowConfigs: AppWindowConfigMap = {
             ...desktopMinSize,
         },
         window: null,
-        afterCreate: () => { }
+        afterCreate: (win) => { 
+            WindowManager.maximizeAndShow(win);
+        }
     },
 }
 

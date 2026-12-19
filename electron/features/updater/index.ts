@@ -1,6 +1,7 @@
+import { ipcMain } from "electron";
 import log from "electron-log";
 import { autoUpdater } from "electron-updater";
-// import { windows } from "./window-management";
+import windowManager from "../window-manager";
 
 export class GraderUpdater {
 	constructor() {
@@ -13,32 +14,32 @@ export class GraderUpdater {
 
 		autoUpdater.on("checking-for-update", () => {
 			log.info("Checking for update...");
-			// windows.updater?.webContents.send("checking");
+			windowManager.windowConfigs.updater.window?.webContents.send("checking");
 		});
 
 		autoUpdater.on("update-available", (info) => {
 			log.info("Update available.");
-			// windows.updater?.webContents.send("available", info);
+			windowManager.windowConfigs.updater.window?.webContents.send("available", info);
 		});
 
 		autoUpdater.on("update-not-available", () => {
 			log.info("No update available.");
-			// windows.updater?.webContents.send("not-available");
+			windowManager.windowConfigs.updater.window?.webContents.send("not-available");
 		});
 
 		autoUpdater.on("error", (err) => {
 			log.error("Error occurred while checking for updates.");
-			// windows.updater?.webContents.send("error", err.message);
+			windowManager.windowConfigs.updater.window?.webContents.send("error", err.message);
 		});
 
 		autoUpdater.on("download-progress", (progressObj) => {
 			log.info(`Download progress: ${progressObj.percent}%`);
-			// windows.updater?.webContents.send("download-progress", progressObj);
+			windowManager.windowConfigs.updater.window?.webContents.send("download-progress", progressObj);
 		});
 
 		autoUpdater.on("update-downloaded", (info) => {
 			log.info("Update downloaded.");
-			// windows.updater?.webContents.send("update-downloaded", info);
+			windowManager.windowConfigs.updater.window?.webContents.send("update-downloaded", info);
 			autoUpdater.quitAndInstall();
 		});
 	}
@@ -49,6 +50,16 @@ export class GraderUpdater {
 
 	downloadUpdate() {
 		autoUpdater.downloadUpdate();
+	}
+
+	registerIPC() {
+		ipcMain.on("check-for-update", (_) => {
+			this.checkForUpdates();
+		});
+
+		ipcMain.on("download-update", (_) => {
+			this.downloadUpdate();
+		});
 	}
 }
 

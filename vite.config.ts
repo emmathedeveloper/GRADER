@@ -3,9 +3,11 @@ import path from 'node:path'
 import electron from 'vite-plugin-electron/simple'
 import react from '@vitejs/plugin-react'
 import { tanstackRouter } from '@tanstack/router-plugin/vite'
+import tailwindcss from '@tailwindcss/vite'
 
 const alias = {
   '@shared': path.resolve(__dirname, 'shared'),
+  '@src': path.resolve(__dirname, 'src'),
   '@screens': path.resolve(__dirname, 'src/screens'),
 }
 
@@ -13,6 +15,7 @@ const alias = {
 export default defineConfig({
   resolve: { alias },
   plugins: [
+    tailwindcss(),
     tanstackRouter({
       target: 'react',
       autoCodeSplitting: true,

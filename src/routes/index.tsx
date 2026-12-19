@@ -20,7 +20,7 @@ export const Route = createFileRoute("/")({
 });
 
 function RouteComponent() {
-	const { view, returnTo } = Route.useSearch();
+	const { view } = Route.useSearch();
 
 
 	if (view == "splash") return <SplashScreen />;

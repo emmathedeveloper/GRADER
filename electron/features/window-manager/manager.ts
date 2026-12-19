@@ -1,5 +1,5 @@
 import { AppWindowConfigMap, SupportedAppWindows } from "@shared/types"
-import { BrowserWindow, app } from "electron"
+import { BrowserWindow, app, ipcMain } from "electron"
 import { VITE_DEV_SERVER_URL, RENDERER_DIST } from "../../main"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
@@ -84,11 +84,24 @@ export default class WindowManager {
         return win
     }
 
-    maximizeAndShow(win: BrowserWindow) {
+    static maximizeAndShow(win: BrowserWindow) {
         win.once("ready-to-show", () => {
             win.maximize();
             win.show();
         });
     }
 
+    registerIPC(){
+
+        ipcMain.on("goto-window", (event, { name, closeSender }) => {
+            this.createWindow(name);
+
+            if (closeSender) {
+                const senderWindow = BrowserWindow.fromWebContents(event.sender);
+                if (senderWindow) {
+                    senderWindow.close();
+                }
+            }
+        })
+    }
 }
