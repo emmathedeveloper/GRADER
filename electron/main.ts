@@ -3,6 +3,7 @@ import { fileURLToPath } from 'node:url'
 import path from 'node:path'
 import windowManager from './features/window-manager'
 import appUpdater from './features/updater'
+import { graderAPI } from './features/api'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 
@@ -44,6 +45,7 @@ app.on('activate', () => {
 app.whenReady().then(() => {
   appUpdater.registerIPC()
   windowManager.registerIPC()
+  graderAPI.registerIPC()
   
   windowManager.createWindow('splash')
 })

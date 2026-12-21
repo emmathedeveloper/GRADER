@@ -29,7 +29,7 @@ export default class WindowManager {
         this.windowConfigs[name].window = win
 
         win.on("closed", () => {
-            this.windowConfigs[name].window = win
+            this.windowConfigs[name].window = null
         });
     }
 

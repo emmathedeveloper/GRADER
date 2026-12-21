@@ -1,6 +1,6 @@
 import { SchoolClass } from "@shared/types";
 
-export const classList: SchoolClass[] = [
+export const classList: Pick<SchoolClass, "id" | "name">[] = [
   { id: "nursery1", name: "Nursery 1" },
   { id: "nursery2", name: "Nursery 2" },
   { id: "nursery3", name: "Nursery 3" },

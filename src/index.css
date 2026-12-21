@@ -48,6 +48,11 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
+::-webkit-scrollbar {
+  appearance: none;
+  display: none;
+}
+
 :root {
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
@@ -81,6 +86,9 @@
   --sidebar-accent-foreground: oklch(0.205 0 0);
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
+
+  --navigation-small-section-width: 300px;
+  --navigation-large-section-width: calc(100vw - var(--navigation-small-section-width));
 }
 
 .dark {
@@ -156,5 +164,42 @@
 
   small {
     @apply text-xs leading-snug tracking-wide text-neutral-500;
+  }
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 1mm;
+  }
+
+  html,
+  body {
+    height: auto !important;
+    width: auto !important;
+    overflow: visible !important;
+    background: white !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  #root {
+    display: none !important;
+    background: red !important;
+  }
+
+  #report-print-portal,
+  #report-print-portal * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  #report-print-portal {
+    display: block !important;
+    width: 100%;
+  }
+
+  #report-print-portal tr {
+    break-inside: avoid;
   }
 }
