@@ -1,7 +1,7 @@
 {
   "name": "grader",
   "private": true,
-  "version": "2.2.0",
+  "version": "2.3.0",
   "type": "module",
   "author": "Evberin Emmanuel <emmathedeveloper@gmail.com>",
   "description": "Grader is a desktop application that allows users to grade assignments and exams quickly and easily. It provides a user-friendly interface for teachers and educators to input student scores, calculate grades, and generate reports. With Grader, grading becomes a seamless and efficient process, saving time and effort for educators.",
