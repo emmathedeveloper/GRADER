@@ -1,1 +1,26 @@
-"use strict";const t=require("electron");t.contextBridge.exposeInMainWorld("ipcRenderer",{on(...e){const[n,r]=e;return t.ipcRenderer.on(n,(o,...c)=>r(o,...c))},off(...e){const[n,...r]=e;return t.ipcRenderer.off(n,...r)},send(...e){const[n,...r]=e;return t.ipcRenderer.send(n,...r)},invoke(...e){const[n,...r]=e;return t.ipcRenderer.invoke(n,...r)},removeAllListeners(...e){const[n]=e;return t.ipcRenderer.removeAllListeners(n)}});
+"use strict";
+const electron = require("electron");
+electron.contextBridge.exposeInMainWorld("ipcRenderer", {
+  on(...args) {
+    const [channel, listener] = args;
+    return electron.ipcRenderer.on(channel, (event, ...args2) => listener(event, ...args2));
+  },
+  off(...args) {
+    const [channel, ...omit] = args;
+    return electron.ipcRenderer.off(channel, ...omit);
+  },
+  send(...args) {
+    const [channel, ...omit] = args;
+    return electron.ipcRenderer.send(channel, ...omit);
+  },
+  invoke(...args) {
+    const [channel, ...omit] = args;
+    return electron.ipcRenderer.invoke(channel, ...omit);
+  },
+  removeAllListeners(...args) {
+    const [channel] = args;
+    return electron.ipcRenderer.removeAllListeners(channel);
+  }
+  // You can expose other APTs you need here.
+  // ...
+});
