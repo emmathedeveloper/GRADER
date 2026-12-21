@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url"
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 
-const icon = () => path.join(app.getAppPath(), 'build/icons/win/icon.ico');
+const icon = () => path.join(process.env.VITE_PUBLIC, 'icon.png');
 
 const preload = path.join(__dirname, "preload.mjs");
 
