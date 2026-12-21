@@ -59,7 +59,7 @@ export default class WindowManager {
 
         const win = new BrowserWindow({
             autoHideMenuBar: true,
-            icon: icon(),
+            ...(app.isPackaged ? {} : { icon: icon() }),
             ...options,
             webPreferences: {
                 preload,
