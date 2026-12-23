@@ -12,7 +12,7 @@ const CreateSessionDialog = ({ children } : { children: ReactElement }) => {
 
     const [selectedSession, setSelectedSession] = useState('')
 
-    const { createSession } = useSessionStore()
+    const { createSession , sessions } = useSessionStore()
 
     const handleCreate = () => {
         createSession(selectedSession)
@@ -36,7 +36,7 @@ const CreateSessionDialog = ({ children } : { children: ReactElement }) => {
                     </SelectTrigger>
 
                     <SelectContent>
-                        {sessionsList.map((s , i) => (
+                        {sessionsList.filter(s => !sessions.map(b => b.name).includes(s)).map((s , i) => (
                             <SelectItem value={s} key={i}>{s} Session</SelectItem>
                         ))}
                     </SelectContent>
